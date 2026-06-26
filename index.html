@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصاريفي</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+padding:20px;
+margin:0;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+background:#334155;
+color:white;
+font-size:18px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:18px;
+margin-top:10px;
+border:none;
+border-radius:15px;
+font-size:18px;
+background:#2563eb;
+color:white;
+}
+
+.category{
+background:#1e293b;
+margin-top:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>💰 مصاريفي</h1>
+
+<div class="card">
+
+<h3>الراتب الشهري</h3>
+
+<input
+id="salary"
+type="number"
+placeholder="أدخل الراتب بالدينار الأردني">
+
+<button onclick="saveSalary()">
+حفظ الراتب
+</button>
+
+</div>
+
+<div class="card">
+<h2 id="balance">
+المتبقي: 0 JD
+</h2>
+</div>
+
+<button class="category">
+🛒 مواد تموينية
+</button>
+
+<button class="category">
+⚡ كهرباء
+</button>
+
+<button class="category">
+🌐 إنترنت
+</button>
+
+<button class="category">
+🚌 مواصلات
+</button>
+
+<button class="category">
+👨‍👩‍👧 مصاريف الأولاد
+</button>
+
+<button class="category">
+📦 متفرقات
+</button>
+
+<script>
+
+function saveSalary(){
+
+let salary=
+document.getElementById("salary").value;
+
+localStorage.setItem(
+"salary",
+salary
+);
+
+document.getElementById(
+"balance"
+).innerHTML=
+"المتبقي: "
++salary+
+" JD";
+
+}
+
+window.onload=function(){
+
+let salary=
+localStorage.getItem(
+"salary"
+);
+
+if(salary){
+
+document.getElementById(
+"balance"
+).innerHTML=
+"المتبقي: "
++salary+
+" JD";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
